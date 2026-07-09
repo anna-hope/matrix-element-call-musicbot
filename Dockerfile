@@ -1,8 +1,13 @@
-FROM node:22-bookworm-slim
+# for cross-compilation
+FROM --platform=$BUILDPLATFORM docker.io/tonistiigi/xx:1.9.0 AS xx
+
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim
+
+COPY --from=xx / /
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN xx-apt-get update && xx-apt-get install -y --no-install-recommends \
     ffmpeg \
     python3 \
     python3-venv \
